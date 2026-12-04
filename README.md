@@ -29,12 +29,12 @@ Or from inside a session: `/plugin install pinata --marketplace PinataCloud/skil
 
 Nothing is sent anywhere other than Pinata. Pinata's [privacy policy](https://pinata.cloud/terms#privacy-policy) covers the data.
 
-**Codex** needs a [Pinata API key](https://app.pinata.cloud/developers/api-keys) (JWT). It reads the key from `PINATA_JWT`, which must be exported before Codex starts. Without it the Pinata tools don't load:
+**Codex** signs in with your Pinata account, like Claude and Gemini CLI. Install the plugin, then run `codex mcp login pinata`: it opens Pinata's sign-in page in your browser, you choose the workspace to connect, and no API key is needed:
 
 ```bash
 codex plugin marketplace add PinataCloud/skills
 codex plugin add pinata@pinata
-export PINATA_JWT=<your JWT>
+codex mcp login pinata
 ```
 
 Update with `codex plugin marketplace upgrade pinata`.
@@ -49,7 +49,7 @@ Update with `gemini extensions update pinata`.
 
 Other agents: install the skill with `npx skills add PinataCloud/skills` and add the MCP server by hand, as in the [MCP server docs](https://docs.pinata.cloud/tools/mcp).
 
-Prefer an API key to signing in? The MCP server still accepts a [Pinata API key](https://app.pinata.cloud/developers/api-keys) (JWT) sent as `Authorization: Bearer <JWT>`. Add it yourself instead of the plugin's sign-in, for example in Claude Code: `claude mcp add --transport http pinata https://mcp.pinata.cloud --header "Authorization: Bearer <your JWT>"`. The [MCP server docs](https://docs.pinata.cloud/tools/mcp) show the same for other clients.
+Prefer an API key to signing in? The MCP server still accepts a [Pinata API key](https://app.pinata.cloud/developers/api-keys) (JWT) sent as `Authorization: Bearer <JWT>`. Add it yourself instead of the plugin's sign-in, for example in Claude Code: `claude mcp add --transport http pinata https://mcp.pinata.cloud --header "Authorization: Bearer <your JWT>"`. In Codex, without the plugin: `export PINATA_JWT=<your JWT>` and `codex mcp add pinata --url https://mcp.pinata.cloud --bearer-token-env-var PINATA_JWT`. The [MCP server docs](https://docs.pinata.cloud/tools/mcp) show the same for other clients.
 
 ## Skills
 
